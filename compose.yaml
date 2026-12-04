@@ -1,0 +1,23 @@
+services:
+  seedpacket-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${SEEDPACKET_PORT:-18247}:18247"
+    environment:
+      SEEDPACKET_DB_PATH: /app/data/seedpacket_ledger.sqlite3
+      SEEDPACKET_PORT: "18247"
+      PYTHONPATH: /app/src
+    volumes:
+      - seedpacket_data:/app/data
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; r = urllib.request.urlopen('http://127.0.0.1:18247/healthz', timeout=2); assert r.status == 200"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 3s
+    restart: unless-stopped
+
+volumes:
+  seedpacket_data:

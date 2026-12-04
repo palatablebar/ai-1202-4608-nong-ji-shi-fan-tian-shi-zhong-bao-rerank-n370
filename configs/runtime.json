@@ -1,0 +1,68 @@
+{
+  "service": "seedpacket",
+  "title": "农技示范田试种包重排",
+  "actor": "县域农技推广站站长",
+  "mode": "diversity",
+  "http": {
+    "host": "0.0.0.0",
+    "port": 18247,
+    "endpoint": "/api/v1/varieties"
+  },
+  "storage": {
+    "engine": "sqlite3-wal",
+    "env_var": "SEEDPACKET_DB_PATH",
+    "default_path": "data/seedpacket_ledger.sqlite3"
+  },
+  "domain_schema": {
+    "zone_field": "crop_family",
+    "metric_name": "germination_rate",
+    "metric_unit": "ratio",
+    "alt_unit": "pct",
+    "alt_scale": 0.01,
+    "result_field": "recommended_varieties"
+  },
+  "modules": [
+    {
+      "id": "M1",
+      "package": "crop_normalizer",
+      "title": "作物品种名规整",
+      "entry": "lexicon"
+    },
+    {
+      "id": "M2",
+      "package": "variety_books",
+      "title": "试种名录增量发布",
+      "entry": "stage/publish/restore"
+    },
+    {
+      "id": "M3",
+      "package": "quarantine_rules",
+      "title": "检疫禁播与播期窗控制",
+      "entry": "restrictions"
+    },
+    {
+      "id": "M4",
+      "package": "plot_recall",
+      "title": "性状倒排与农作区召回",
+      "entry": "varieties"
+    },
+    {
+      "id": "M5",
+      "package": "soil_moisture_feed",
+      "title": "墒情观测双时点特征",
+      "entry": "telemetry"
+    },
+    {
+      "id": "M6",
+      "package": "seasonal_reranker",
+      "title": "科属配额与时效重排",
+      "entry": "varieties"
+    },
+    {
+      "id": "M7",
+      "package": "trial_manifest",
+      "title": "试种申领回执审计",
+      "entry": "receipt/feedback"
+    }
+  ]
+}

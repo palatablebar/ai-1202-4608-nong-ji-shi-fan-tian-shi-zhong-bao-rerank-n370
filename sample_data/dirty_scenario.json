@@ -1,0 +1,69 @@
+{
+  "service": "seedpacket",
+  "dirty_batch_id": "sed-dirty-batch-01",
+  "valid_batch_id": "sed-valid-batch-01",
+  "normal_query": {
+    "text": "耐旱春玉米包 示范田",
+    "at": "2026-12-02T10:00:00Z",
+    "zone": ""
+  },
+  "dirty_query": {
+    "text": "耐旱春玉米包́ 春播",
+    "at": "2026-12-02T10:00:00Z",
+    "zone": ""
+  },
+  "zero_query": {
+    "text": "海水养殖海带育苗筏",
+    "at": "2026-12-02T10:00:00Z",
+    "zone": ""
+  },
+  "stage_valid_rows": [
+    {
+      "item_id": "SED-807",
+      "title": "耐旱春播谷子试种包 禾本科M3",
+      "zone": "谷子科组",
+      "code": "ML-DRT-03",
+      "tags": [
+        "耐旱",
+        "春播",
+        "示范田",
+        "谷子"
+      ],
+      "base_metric": 0.91,
+      "base_score": 0.88,
+      "exposure_pos": 3,
+      "is_new": true,
+      "window_start": "2026-01-01T00:00:00Z",
+      "window_end": "2027-04-01T00:00:00Z"
+    }
+  ],
+  "stage_rows": [
+    {
+      "item_id": "SED-807",
+      "title": "耐旱春播谷子试种包 禾本科M3",
+      "zone": "谷子科组",
+      "code": "ML-DRT-03",
+      "tags": [
+        "耐旱",
+        "春播",
+        "示范田",
+        "谷子"
+      ],
+      "base_metric": 0.91,
+      "base_score": 0.88,
+      "exposure_pos": 3,
+      "is_new": true,
+      "window_start": "2026-01-01T00:00:00Z",
+      "window_end": "2027-04-01T00:00:00Z"
+    },
+    {
+      "item_id": "",
+      "title": "缺检疫号种子行",
+      "zone": "豆科",
+      "code": "",
+      "tags": [],
+      "base_metric": -1.0,
+      "base_score": 0.1
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "service": "seedpacket",
+  "domain_label": "县域农技示范田",
+  "seeded_at": "2026-12-01T00:00:00Z",
+  "lexicon": [
+    {
+      "rule_id": "A-01",
+      "source": "耐旱春玉米包",
+      "canonical": "抗旱稳产春播玉米试种包",
+      "priority": 23,
+      "equiv_group": "crop-maize",
+      "eff_start": "2026-01-01T00:00:00Z",
+      "eff_end": "2027-01-01T00:00:00Z"
+    },
+    {
+      "rule_id": "A-02",
+      "source": "耐旱春玉米包",
+      "canonical": "普通青贮饲料草种",
+      "priority": 4,
+      "equiv_group": "crop-forage",
+      "eff_start": "2026-01-01T00:00:00Z",
+      "eff_end": "2027-01-01T00:00:00Z"
+    },
+    {
+      "rule_id": "A-03",
+      "source": "矮秆抗倒麦",
+      "canonical": "早熟抗赤霉病春小麦",
+      "priority": 19,
+      "equiv_group": "crop-wheat",
+      "eff_start": "2026-01-01T00:00:00Z",
+      "eff_end": "2027-01-01T00:00:00Z"
+    }
+  ],
+  "items": [
+    {
+      "item_id": "SED-801",
+      "title": "抗旱稳产春播玉米试种包 禾本科A1",
+      "zone": "禾本科",
+      "code": "MZ-DRT-01",
+      "tags": [
+        "抗旱稳产春播玉米试种包",
+        "耐旱",
+        "春播",
+        "示范田"
+      ],
+      "base_metric": 0.93,
+      "base_score": 0.92,
+      "exposure_pos": 1,
+      "is_new": false,
+      "window_start": "2026-01-01T00:00:00Z",
+      "window_end": "2027-04-01T00:00:00Z"
+    },
+    {
+      "item_id": "SED-802",
+      "title": "抗旱稳产春播玉米试种包 禾本科A2",
+      "zone": "禾本科",
+      "code": "MZ-DRT-02",
+      "tags": [
+        "抗旱稳产春播玉米试种包",
+        "耐旱",
+        "春播",
+        "示范田"
+      ],
+      "base_metric": 0.91,
+      "base_score": 0.9,
+      "exposure_pos": 2,
+      "is_new": false,
+      "window_start": "2026-01-01T00:00:00Z",
+      "window_end": "2027-04-01T00:00:00Z"
+    },
+    {
+      "item_id": "SED-803",
+      "title": "高蛋白耐旱春播大豆试种包 豆科B1",
+      "zone": "豆科",
+      "code": "SB-DRT-01",
+      "tags": [
+        "耐旱",
+        "春播",
+        "示范田",
+        "大豆",
+        "间作"
+      ],
+      "base_metric": 0.9,
+      "base_score": 0.87,
+      "exposure_pos": 3,
+      "is_new": true,
+      "window_start": "2026-01-01T00:00:00Z",
+      "window_end": "2027-04-01T00:00:00Z"
+    },
+    {
+      "item_id": "SED-804",
+      "title": "耐盐碱春播油葵试种包 菊科C1",
+      "zone": "菊科",
+      "code": "SF-DRT-01",
+      "tags": [
+        "耐旱",
+        "春播",
+        "示范田",
+        "油葵"
+      ],
+      "base_metric": 0.88,
+      "base_score": 0.85,
+      "exposure_pos": 4,
+      "is_new": true,
+      "window_start": "2026-01-01T00:00:00Z",
+      "window_end": "2027-04-01T00:00:00Z"
+    },
+    {
+      "item_id": "SED-805",
+      "title": "抗旱稳产春播玉米试种包 检疫禁播批",
+      "zone": "禾本科",
+      "code": "MZ-QUAR",
+      "tags": [
+        "抗旱稳产春播玉米试种包",
+        "春播",
+        "示范田"
+      ],
+      "base_metric": 0.95,
+      "base_score": 0.96,
+      "exposure_pos": 1,
+      "is_new": false,
+      "window_start": "2026-01-01T00:00:00Z",
+      "window_end": "2027-04-01T00:00:00Z"
+    },
+    {
+      "item_id": "SED-806",
+      "title": "早熟抗赤霉病春小麦 禾本科W1",
+      "zone": "禾本科",
+      "code": "WH-RES-01",
+      "tags": [
+        "早熟抗赤霉病春小麦",
+        "春播",
+        "抗病"
+      ],
+      "base_metric": 0.92,
+      "base_score": 0.83,
+      "exposure_pos": 5,
+      "is_new": false,
+      "window_start": "2026-01-01T00:00:00Z",
+      "window_end": "2027-04-01T00:00:00Z"
+    }
+  ],
+  "restrictions": [
+    {
+      "item_id": "SED-805",
+      "reason": "SEED_QUARANTINE_EMBARGO",
+      "win_start": "2026-01-01T00:00:00Z",
+      "win_end": "2027-01-01T00:00:00Z",
+      "suspended": true
+    }
+  ],
+  "telemetry": [
+    {
+      "item_id": "SED-801",
+      "value": 0.94,
+      "unit": "ratio",
+      "schema_ver": "v2",
+      "sampled_at": "2026-12-01T08:00:00Z",
+      "ingested_at": "2026-12-01T08:04:00Z"
+    },
+    {
+      "item_id": "SED-803",
+      "value": 92.0,
+      "unit": "pct",
+      "schema_ver": "v1",
+      "sampled_at": "2026-12-01T09:00:00Z",
+      "ingested_at": "2026-12-01T09:03:00Z"
+    },
+    {
+      "item_id": "SED-801",
+      "value": 0.4,
+      "unit": "ratio",
+      "schema_ver": "v2",
+      "sampled_at": "2026-12-02T16:00:00Z",
+      "ingested_at": "2026-12-02T16:05:00Z"
+    }
+  ],
+  "queries": {
+    "normal": {
+      "text": "耐旱春玉米包 示范田",
+      "at": "2026-12-02T10:00:00Z",
+      "zone": ""
+    },
+    "dirty": {
+      "text": "耐旱春玉米包́ 春播",
+      "at": "2026-12-02T10:00:00Z",
+      "zone": ""
+    },
+    "zero": {
+      "text": "海水养殖海带育苗筏",
+      "at": "2026-12-02T10:00:00Z",
+      "zone": ""
+    }
+  }
+}
