@@ -19,6 +19,7 @@
 - **M5 `soil_moisture_feed`（墒情观测双时点特征）**：读取双时点合规的田间墒情与发芽率观测并提供兜底。
 - **M6 `seasonal_reranker`（科属配额与时效重排）**：通过防溢出校准与最大余额科属配额保证品类覆盖。
 - **M7 `trial_manifest`（试种申领回执审计）**：签发绑定检疫与名录世代的试种单并拦截过期回读。
+- **M8 `exploration`（推广站分层稳定分桶与新品探索护栏）**：按 `SHA-256(推广站 × 分流层)` 确定性分桶（同站同层多次申领同桶、换层另算），仅探索臂在护栏健康时给抗逆新品追加探索权重；护栏只认申领时点已到齐的 SRM/失败率观测，越界即熔断——清单照常出品种，只停新品加权并回退对照臂。
 
 ## 快速开始
 
@@ -29,9 +30,13 @@ PYTHONPATH=src python3 -m seedpacket status
 
 # 2. 执行常规查询与脏数据退化演示
 PYTHONPATH=src python3 -m seedpacket rerank-varieties --query "耐旱春玉米包 示范田" --at "2026-12-02T10:00:00Z"
+# 3. 推广站 × 分流层稳定分桶，探索臂给抗逆新品加探索权重（响应含 exploration 与护栏摘要）
+PYTHONPATH=src python3 -m seedpacket rerank-varieties --query "耐旱春玉米包 示范田" --at "2026-12-02T10:00:00Z" --station-id station-001 --layer layer_demo
+# 晚于臂观测到达时间的申领：护栏越界熔断，清单照常返回，仅停止新品加权（experiment_arm 回退 control）
+PYTHONPATH=src python3 -m seedpacket rerank-varieties --query "耐旱春玉米包 示范田" --at "2026-12-02T20:00:00Z"
 PYTHONPATH=src python3 -m seedpacket demo-dirty
 
-# 3. 启动 HTTP 服务（默认端口 18247）
+# 4. 启动 HTTP 服务（默认端口 18247）
 PYTHONPATH=src python3 -m seedpacket serve --host 0.0.0.0 --port 18247
 ```
 

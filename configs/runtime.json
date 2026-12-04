@@ -21,6 +21,27 @@
     "alt_scale": 0.01,
     "result_field": "recommended_varieties"
   },
+  "exploration": {
+    "module_id": "M8",
+    "title": "新品探索加权与分流护栏",
+    "identity_fields": ["station_id", "subject_id"],
+    "layer_field": "layer",
+    "arm_vocabulary": ["control", "treatment"],
+    "hash_algorithm": "sha256",
+    "hash_salt": "seedpacket-trial-exploration-v1",
+    "bucket_count": 100,
+    "treatment_share": 0.5,
+    "new_variety_boost": 0.35,
+    "point_in_time_rule": "guardrail only counts observations with sampled_at <= at and arrived_at <= at",
+    "breaker_effect": "recommendation list still emitted; only new-variety exploration weighting is stopped and effective arm falls back to control",
+    "guardrail": {
+      "expected_control_share": 0.5,
+      "srm_min_total_exposures": 20,
+      "srm_chi2_critical": 3.841458820694124,
+      "fail_rate_max": 0.2,
+      "fail_min_exposures": 20
+    }
+  },
   "modules": [
     {
       "id": "M1",
@@ -63,6 +84,12 @@
       "package": "trial_manifest",
       "title": "试种申领回执审计",
       "entry": "receipt/feedback"
+    },
+    {
+      "id": "M8",
+      "package": "exploration",
+      "title": "推广站分层稳定分桶与新品探索加权护栏",
+      "entry": "varieties"
     }
   ]
 }

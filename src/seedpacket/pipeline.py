@@ -58,8 +58,13 @@ class VarietyTrialPipeline:
         layer: str = "",
         history: Optional[Sequence[str]] = None,
         export_receipt_path: Optional[Path] = None,
+        station_id: str = "",
     ) -> Dict[str, Any]:
-        """执行从词典解析、禁售过滤、双路召回、双时点遥测到重排与回执签发的完整链路。"""
+        """执行从词典解析、禁售过滤、双路召回、双时点遥测到重排与回执签发的完整链路。
+
+        ``station_id`` 为推广站标识，与 ``layer``（分流层）共同决定稳定分桶；
+        缺省时回退使用 ``subject_id``（实验分流主体）。
+        """
         with self.sed_lock:
             parsed = self.sed_lexicon.parse_sed_request(
                 query_text,
@@ -80,6 +85,7 @@ class VarietyTrialPipeline:
                 zone,
             )
             bundle = self.sed_telemetry.resolve_sed_bundle(items, at)
+            effective_station = str(station_id or subject_id or "").strip()
             plan = self.sed_ranker.rank_sed_candidates(
                 recall_res,
                 items,
@@ -88,6 +94,7 @@ class VarietyTrialPipeline:
                 subject_id,
                 layer,
                 at,
+                sed_station=effective_station,
             )
             slip = self.sed_audit.issue_sed_receipt(
                 parsed,
@@ -108,6 +115,7 @@ class VarietyTrialPipeline:
                 "experiment_arm": plan_data["experiment_arm"],
                 "breaker_tripped": plan_data["breaker_tripped"],
                 "breaker_reason": plan_data["breaker_reason"],
+                "exploration": plan_data["exploration"],
                 "grounded_answer": plan_data["grounded_answer"],
                 "query_analysis": parsed.serialize_sed_query(),
                 "visibility": visibility.serialize_sed_visibility(),

@@ -16,6 +16,7 @@
 | M5 | 墒情观测双时点特征 | 读取双时点合规的田间墒情与发芽率观测并提供兜底。 | `src/seedpacket/soil_moisture_feed/contracts.py`, `src/seedpacket/soil_moisture_feed/field_sensors.py`, `src/seedpacket/soil_moisture_feed/service.py` | `tests/test_soil_moisture_feed.py` |
 | M6 | 科属配额与时效重排 | 通过防溢出校准与最大余额科属配额保证品类覆盖。 | `src/seedpacket/seasonal_reranker/contracts.py`, `src/seedpacket/seasonal_reranker/quota_diversity.py`, `src/seedpacket/seasonal_reranker/service.py` | `tests/test_seasonal_reranker.py` |
 | M7 | 试种申领回执审计 | 签发绑定检疫与名录世代的试种单并拦截过期回读。 | `src/seedpacket/trial_manifest/contracts.py`, `src/seedpacket/trial_manifest/seed_receipt.py`, `src/seedpacket/trial_manifest/service.py` | `tests/test_trial_manifest.py` |
+| M8 | 推广站分层稳定分桶与新品探索护栏 | SHA-256 确定性分桶（同站同层同桶、换层另算），探索臂给抗逆新品加权重；时点 SRM/失败率护栏越界熔断，只停加权不停清单。 | `src/seedpacket/exploration/contracts.py`, `src/seedpacket/exploration/bucketing.py`, `src/seedpacket/exploration/decision.py`, `src/seedpacket/exploration/service.py`, `src/seedpacket/soil_moisture_feed/field_sensors.py` | `tests/test_exploration.py`, `tests/test_soil_moisture_feed.py` |
 
 ## 深度陷阱登记表
 
@@ -33,3 +34,7 @@
 | TRAP-50 | 监测实验分组流量配比偏斜（SRM）及异常失败率，超阈值立即触发护栏告警与熔断 | `src/seedpacket/soil_moisture_feed/field_sensors.py` | `tests/test_soil_moisture_feed.py::TestSeedBatchTelemetry::test_srm_guardrail_breach_detection` |
 | TRAP-53 | 上游词典、目录、禁售或遥测任一变更均推进对应世代位并向回执与审计模块实时传播 | `src/seedpacket/trial_manifest/service.py` | `tests/test_trial_manifest.py::TestSeedBatchAudit::test_edition_vector_propagation` |
 | TRAP-54 | 脏查询、空白字符或过期凭据进入请求链时优雅退化并返回清晰可观测状态，不崩溃 | `src/seedpacket/crop_normalizer/service.py` | `tests/test_crop_normalizer.py::TestSeedBatchLexicon::test_dirty_query_graceful_degradation` |
+| TRAP-55 | 同一推广站在同一分流层多次申领必须落入同一分桶；分桶使用 SHA-256 稳定哈希（非进程随机 `hash()`），层参与作用域，换层独立另算且跨进程一致 | `src/seedpacket/exploration/bucketing.py` | `tests/test_exploration.py::TestSeedBatchStableBucketing::test_same_station_layer_always_same_bucket` / `test_bucket_stable_across_processes` / `test_layer_switch_recomputes_independently` |
+| TRAP-56 | 护栏只认申领时点已到齐的观测：`sampled_at <= at` 且 `arrived_at <= at` 才计入 SRM/失败率；采样早但到达晚的记录不能让更早申领提前熔断 | `src/seedpacket/soil_moisture_feed/field_sensors.py` | `tests/test_exploration.py::TestSeedBatchPointInTimeGuardrail::test_late_arriving_record_cannot_stop_early_claim` |
+| TRAP-57 | SRM 卡方越界（样本总量达下限且 χ²≥3.841）或处理臂失败率越界（n≥20 且 rate>0.20）才熔断；触发后推荐清单照常产出，仅新品探索加权停止、有效臂回退 `control` | `src/seedpacket/exploration/decision.py`, `src/seedpacket/seasonal_reranker/service.py` | `tests/test_exploration.py::TestSeedBatchExplorationPipeline::test_late_guardrail_breach_stops_weight_but_keeps_list` |
+| TRAP-58 | 阈值带最小样本门槛（SRM 20 / 失败率 20）与卡方显著性，小样本优质新品不因几次偶发失败被误杀；探索臂下新品进入 `sed_new_explore` 配额桶并在条目上回传 `exploration_weight` | `src/seedpacket/soil_moisture_feed/field_sensors.py`, `src/seedpacket/seasonal_reranker/quota_diversity.py` | `tests/test_exploration.py::TestSeedBatchPointInTimeGuardrail::test_small_sample_good_new_variety_not_killed` / `TestSeedBatchExplorationPipeline::test_treatment_station_weights_new_varieties` |

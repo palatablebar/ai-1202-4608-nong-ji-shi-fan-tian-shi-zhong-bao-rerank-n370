@@ -173,6 +173,39 @@
       "schema_ver": "v2",
       "sampled_at": "2026-12-02T16:00:00Z",
       "ingested_at": "2026-12-02T16:05:00Z"
+    },
+    {
+      "item_id": "SED-803",
+      "value": 0.62,
+      "unit": "ratio",
+      "schema_ver": "v2",
+      "sampled_at": "2026-12-02T12:00:00Z",
+      "ingested_at": "2026-12-02T12:05:00Z",
+      "arm": "treatment",
+      "exposures": 120,
+      "failures": 36
+    },
+    {
+      "item_id": "SED-804",
+      "value": 0.81,
+      "unit": "ratio",
+      "schema_ver": "v2",
+      "sampled_at": "2026-12-02T12:30:00Z",
+      "ingested_at": "2026-12-02T12:35:00Z",
+      "arm": "treatment",
+      "exposures": 40,
+      "failures": 4
+    },
+    {
+      "item_id": "SED-802",
+      "value": 0.92,
+      "unit": "ratio",
+      "schema_ver": "v2",
+      "sampled_at": "2026-12-02T12:40:00Z",
+      "ingested_at": "2026-12-02T12:45:00Z",
+      "arm": "control",
+      "exposures": 160,
+      "failures": 8
     }
   ],
   "queries": {

@@ -62,8 +62,9 @@ def build_sed_parser() -> argparse.ArgumentParser:
     p_query.add_argument("--zone", default="", help="目标业务分区（crop_family）")
     p_query.add_argument("--limit", type=int, default=5, help="最大返回条数")
     p_query.add_argument("--user-id", default=None, help="访问授权用户标识")
-    p_query.add_argument("--subject-id", default="", help="实验分流主体标识")
-    p_query.add_argument("--layer", default="", help="互斥实验层名")
+    p_query.add_argument("--subject-id", default="", help="实验分流主体标识（缺省即推广站标识）")
+    p_query.add_argument("--station-id", default="", help="推广站标识，与 --layer 共同决定同一稳定分桶")
+    p_query.add_argument("--layer", default="", help="互斥实验层名（换层重新分桶）")
     p_query.add_argument("--history", action="append", default=[], help="多轮会话历史上下文（可多次传入）")
     p_query.add_argument("--export-receipt", default=None, help="原子导出回执 JSON 文件路径")
 
@@ -153,6 +154,7 @@ def run_sed_cli(argv: Optional[Sequence[str]] = None) -> int:
                 layer=ns.layer,
                 history=ns.history or None,
                 export_receipt_path=export_path,
+                station_id=ns.station_id,
             )
             _print_sed_json(out)
             return 0

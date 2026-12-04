@@ -1,5 +1,5 @@
 from dataclasses import dataclass, field
-from typing import Any, Dict
+from typing import Any, Dict, Tuple
 
 
 @dataclass(frozen=True)
@@ -61,16 +61,29 @@ class SeedBatchGuardrailSummary:
     sed_fail_rate: float = 0.0
     sed_breached: bool = False
     sed_breach_msg: str = ""
+    # 以下为 M8 时点护栏的可观测扩展字段（均有默认值，旧构造方式保持兼容）。
+    sed_ctrl_fail: int = 0
+    sed_chi2_p: float = 1.0
+    sed_breach_codes: Tuple[str, ...] = field(default_factory=tuple)
+    sed_evaluated_at: str = ""
+    sed_visible_points: int = 0
+    sed_policy_snapshot: Dict[str, Any] = field(default_factory=dict)
 
     def serialize_sed_guardrail(self) -> Dict[str, Any]:
         return {
             "control_exposures": self.sed_ctrl_n,
             "treatment_exposures": self.sed_trt_n,
             "treatment_failures": self.sed_trt_fail,
+            "control_failures": self.sed_ctrl_fail,
             "srm_chi2": round(self.sed_chi2, 6),
+            "srm_p_value": round(self.sed_chi2_p, 6),
             "failure_rate": round(self.sed_fail_rate, 6),
             "breached": self.sed_breached,
             "breach_reason": self.sed_breach_msg,
+            "breach_codes": list(self.sed_breach_codes),
+            "evaluated_at": self.sed_evaluated_at,
+            "visible_observations": self.sed_visible_points,
+            "policy": dict(self.sed_policy_snapshot),
         }
 
 

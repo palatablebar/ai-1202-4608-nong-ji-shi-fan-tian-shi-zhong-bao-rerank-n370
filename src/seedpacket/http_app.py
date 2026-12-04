@@ -137,6 +137,7 @@ class SeedBatchRequestHandler(BaseHTTPRequestHandler):
             zone = qs.get("zone", qs.get("crop_family", [""]))[0]
             user_id = qs.get("user_id", [""])[0] or None
             subject_id = qs.get("subject_id", [""])[0]
+            station_id = qs.get("station_id", qs.get("station", [""]))[0]
             layer = qs.get("layer", [""])[0]
             try:
                 limit = max(1, min(20, int(qs.get("limit", ["5"])[0])))
@@ -150,6 +151,7 @@ class SeedBatchRequestHandler(BaseHTTPRequestHandler):
                 user_id=user_id,
                 subject_id=subject_id,
                 layer=layer,
+                station_id=station_id,
             )
             self._send_sed_json(HTTPStatus.OK, result)
             return
@@ -192,6 +194,7 @@ class SeedBatchRequestHandler(BaseHTTPRequestHandler):
                     subject_id=str(body.get("subject_id", "")),
                     layer=str(body.get("layer", "")),
                     history=hist_list,
+                    station_id=str(body.get("station_id", body.get("station", ""))),
                 )
                 self._send_sed_json(HTTPStatus.OK, res)
                 return
